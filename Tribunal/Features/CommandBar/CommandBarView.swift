@@ -5,6 +5,7 @@ struct CommandBarView: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.startDemo) private var startDemo
     @Query(sort: \WatchItem.sortIndex) private var watchlist: [WatchItem]
 
     @State private var model: CommandBarModel
@@ -34,6 +35,11 @@ struct CommandBarView: View {
                 inputRow
                 if !environment.hasFMPKey {
                     missingKeyRow
+                    Button(action: startDemo) {
+                        Text("Try the demo. No keys needed.")
+                            .font(Theme.small.weight(.bold))
+                            .foregroundStyle(Theme.ink)
+                    }
                 }
                 if let error = model.searchError {
                     ErrorBanner(messages: [error])

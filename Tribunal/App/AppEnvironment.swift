@@ -10,7 +10,9 @@ final class AppEnvironment {
     let fmp: FMPClient
     let claude: ClaudeClient
     let zoya: ZoyaClient
-    let algorithms = AlgorithmStore()
+    let algorithms: AlgorithmStore
+    /// Fictional data and scripted analysts, with no keys and no network.
+    let isDemo: Bool
     let settings: AppSettings
 
     /// Whether each key is present. Never holds the key itself.
@@ -22,6 +24,8 @@ final class AppEnvironment {
     let restricted = RestrictedList.loadFromBundle()
 
     init(keychain: KeychainStore = KeychainStore(), settings: AppSettings = AppSettings()) {
+        self.isDemo = false
+        self.algorithms = AlgorithmStore()
         self.keychain = keychain
         self.settings = settings
         // Providers read the Keychain per request so a key saved in Settings takes effect immediately.
@@ -33,10 +37,39 @@ final class AppEnvironment {
         refreshKeyStatus()
     }
 
+    /// The demo environment. It has its own settings, algorithms folder and Keychain service, so trying it
+    /// never touches the owner's data.
+    private init(demo: Void) {
+        isDemo = true
+        keychain = KeychainStore(service: "tribunal.demo")
+        let defaults = UserDefaults(suiteName: "tribunal.demo") ?? .standard
+        defaults.removePersistentDomain(forName: "tribunal.demo")
+        let demoSettings = AppSettings(defaults: defaults)
+        demoSettings.data.account.accountValue = 25_000
+        demoSettings.data.account.cash = 12_000
+        settings = demoSettings
+        algorithms = AlgorithmStore(directory: URL.temporaryDirectory.appending(path: "DemoAlgorithms"), defaults: defaults)
+        for example in AlgorithmStore.examples where example != "my-first-algo" {
+            try? AlgorithmStore.exampleCode(example)?.write(to: algorithms.directory.appending(path: "\(example).js"), atomically: true, encoding: .utf8)
+        }
+        fmp = FMPClient(session: DemoURLProtocol.makeSession()) { "demo" }
+        claude = ClaudeClient(session: DemoURLProtocol.makeSession()) { "demo" }
+        zoya = ZoyaClient(session: DemoURLProtocol.makeSession()) { nil }
+        pricingResult = Result { try PricingTable.loadFromBundle() }
+        promptsResult = Result { try PromptLibrary() }
+        refreshKeyStatus()
+    }
+
+    static func demo() -> AppEnvironment { AppEnvironment(demo: ()) }
+
     var hasFMPKey: Bool { keyPresent[.fmpAPIKey] ?? false }
     var hasClaudeKey: Bool { keyPresent[.claudeAPIKey] ?? false }
 
     func refreshKeyStatus() {
+        if isDemo {
+            keyPresent = [.fmpAPIKey: true, .claudeAPIKey: true, .zoyaAPIKey: false]
+            return
+        }
         for item in KeychainItem.allCases {
             let value = (try? keychain.read(item)) ?? nil
             keyPresent[item] = !(value?.isEmpty ?? true)
