@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Inline error banner (CLAUDE.md §9: banners, not alert spam). One row per failed block.
+/// Inline error banner (DESIGN.md §9: banners, not alert spam). One row per failed block.
 struct ErrorBanner: View {
     let messages: [String]
     var onDismiss: (() -> Void)?

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Local rate table read from `pricing.json`, which the owner updates by hand (CLAUDE.md §6).
+/// Local rate table read from `pricing.json`, which the owner updates by hand (DESIGN.md §6).
 struct PricingTable: Sendable, Equatable {
     struct Rate: Decodable, Sendable, Equatable {
         let input: Double

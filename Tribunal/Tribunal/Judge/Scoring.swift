@@ -1,6 +1,6 @@
 import Foundation
 
-/// Deterministic scoring (CLAUDE.md §4).
+/// Deterministic scoring (DESIGN.md §4).
 enum Scoring {
     /// Conviction-weighted stance balance mapped to 0...100, or nil with no analysts.
     static func stanceBalanceBase(_ outputs: [AnalystOutput]) -> Int? {
@@ -37,7 +37,7 @@ enum Scoring {
     }
 }
 
-/// Applies the deterministic rules after the Judge speaks. The LLM cannot override a hard gate (CLAUDE.md §0.6).
+/// Applies the deterministic rules after the Judge speaks. The LLM cannot override a hard gate (DESIGN.md §0.6).
 enum VerdictEnforcer {
     struct Outcome: Equatable {
         let verdict: Verdict

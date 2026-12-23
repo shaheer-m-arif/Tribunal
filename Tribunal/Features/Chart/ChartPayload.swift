@@ -22,7 +22,7 @@ struct ChartPalette: Sendable, Equatable {
     let sheet, rule, ink, inkSoft, seal, gain, loss: String
 }
 
-/// Builds the JSON the chart page renders. All indicator math happens in Swift (CLAUDE.md §0.4).
+/// Builds the JSON the chart page renders. All indicator math happens in Swift (DESIGN.md §0.4).
 enum ChartPayload {
     private struct Point: Encodable { let time: Time; let value: Double }
     private struct Candle: Encodable { let time: Time; let open, high, low, close: Double }

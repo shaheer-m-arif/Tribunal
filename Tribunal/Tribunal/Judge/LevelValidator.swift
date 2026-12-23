@@ -1,6 +1,6 @@
 import Foundation
 
-/// Validates proposed levels against the snapshot's computed levels and ATR (CLAUDE.md §3: "the Judge validates each level").
+/// Validates proposed levels against the snapshot's computed levels and ATR (DESIGN.md §3: "the Judge validates each level").
 enum LevelValidator {
     /// Prices a level may legitimately match: computed S/R, the current price, moving averages, Bollinger bands, VWAP, 52-week and session extremes.
     static func references(_ snapshot: TickerSnapshot) -> [Double] {

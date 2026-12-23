@@ -18,3 +18,6 @@ DerivedData/
 *.xcuserstate
 build/
 .DS_Store
+
+# Local note for coding assistants; not published.
+CLAUDE.md

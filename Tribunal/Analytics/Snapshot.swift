@@ -39,7 +39,7 @@ struct SourceStatus: Codable, Sendable, Equatable {
     let note: String?
 }
 
-/// The immutable snapshot every agent sees. Built fresh for every run; never reused (CLAUDE.md §6).
+/// The immutable snapshot every agent sees. Built fresh for every run; never reused (DESIGN.md §6).
 /// Every numeric field is a `Fact` with a stable ID that agents cite.
 struct TickerSnapshot: Codable, Sendable, Equatable {
     let symbol: String

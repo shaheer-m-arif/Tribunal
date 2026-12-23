@@ -1,7 +1,7 @@
 import Foundation
 import Security
 
-/// Items the app stores in the Keychain. Secrets live here and nowhere else (CLAUDE.md §0.2).
+/// Items the app stores in the Keychain. Secrets live here and nowhere else (DESIGN.md §0.2).
 enum KeychainItem: String, CaseIterable, Sendable, Identifiable {
     case fmpAPIKey = "fmp.apikey"
     case claudeAPIKey = "claude.apikey"

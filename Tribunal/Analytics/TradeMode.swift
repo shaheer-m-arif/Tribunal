@@ -1,6 +1,6 @@
 import Foundation
 
-/// Per-run trading mode (CLAUDE.md §5.1). Changes agent emphasis and which gates apply.
+/// Per-run trading mode (DESIGN.md §5.1). Changes agent emphasis and which gates apply.
 enum TradeMode: String, Codable, CaseIterable, Sendable, Identifiable {
     case swing
     case preEarnings
@@ -72,10 +72,10 @@ enum AgentID: String, Codable, CaseIterable, Sendable, Identifiable {
     }
 
     static var analysts: [AgentID] { [.bull, .bear, .quant, .auditor, .macro] }
-    /// Quick mode: Quant + Bear + Judge only, no round 2 (CLAUDE.md §6).
+    /// Quick mode: Quant + Bear + Judge only, no round 2 (DESIGN.md §6).
     static var quickAnalysts: [AgentID] { [.quant, .bear] }
 
-    /// Default model per CLAUDE.md §3.
+    /// Default model per DESIGN.md §3.
     var defaultModel: String {
         switch self {
         case .bull, .bear, .auditor: "claude-sonnet-5-5"

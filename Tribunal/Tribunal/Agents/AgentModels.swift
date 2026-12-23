@@ -5,7 +5,7 @@ enum Stance: String, Codable, CaseIterable, Sendable {
     case short = "SHORT"
     case avoid = "AVOID"
 
-    /// LONG = +1, AVOID = 0, SHORT = -1 (CLAUDE.md §4).
+    /// LONG = +1, AVOID = 0, SHORT = -1 (DESIGN.md §4).
     var sign: Double {
         switch self {
         case .long: 1
@@ -51,7 +51,7 @@ struct ProposedLevels: Codable, Sendable, Equatable {
     var target: Double?
 }
 
-/// A validated analyst answer (CLAUDE.md §3 schema; thesis bullets carry per-claim cites so rule 0.5 can be enforced).
+/// A validated analyst answer (DESIGN.md §3 schema; thesis bullets carry per-claim cites so rule 0.5 can be enforced).
 struct AnalystOutput: Codable, Sendable, Equatable {
     let agent: String
     let stance: Stance

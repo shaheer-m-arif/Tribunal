@@ -1,6 +1,6 @@
 import Foundation
 
-/// Typed errors for the FMP data layer. Every case names the block that failed (CLAUDE.md §2:
+/// Typed errors for the FMP data layer. Every case names the block that failed (DESIGN.md §2:
 /// "If any required block fails to fetch, the run stops and says which one.")
 /// Messages never include the request URL, because the URL carries the API key.
 enum FMPError: Error, LocalizedError, Equatable {

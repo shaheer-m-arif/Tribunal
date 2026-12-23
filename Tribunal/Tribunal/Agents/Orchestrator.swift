@@ -507,7 +507,7 @@ struct TribunalOrchestrator: Sendable {
         let latency: Double
     }
 
-    /// Sends a request, validates the reply, and on a validation failure retries once with the error appended (CLAUDE.md §3).
+    /// Sends a request, validates the reply, and on a validation failure retries once with the error appended (DESIGN.md §3).
     /// Budget and key errors are thrown (they stop the run); other API errors become a failed outcome.
     func call<T: Sendable>(
         stage: String, model: String, system: [ClaudeRequest.SystemBlock], user: String, maxTokens: Int, searches: Int?,

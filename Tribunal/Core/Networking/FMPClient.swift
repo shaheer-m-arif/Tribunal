@@ -2,7 +2,7 @@ import Foundation
 
 /// Live Financial Modeling Prep client.
 ///
-/// No caching of any kind (CLAUDE.md §2). The only sharing is in-flight de-duplication: identical requests
+/// No caching of any kind (DESIGN.md §2). The only sharing is in-flight de-duplication: identical requests
 /// issued while one is already on the wire await the same network call. Once it lands, the next call hits the network again.
 actor FMPClient {
     typealias KeyProvider = @Sendable () throws -> String?

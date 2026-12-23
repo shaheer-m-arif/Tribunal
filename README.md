@@ -151,7 +151,7 @@ Tribunal/Features    screens
 Tribunal/Resources   prompts, pricing table, chart, example algorithms
 ```
 
-`CLAUDE.md` is the design spec. `project.yml` is the source of truth for the Xcode project.
+`DESIGN.md` is the design spec. `project.yml` is the source of truth for the Xcode project.
 
 ## License
 

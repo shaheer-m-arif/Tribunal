@@ -2,7 +2,7 @@ import Foundation
 
 /// Every FMP path the app uses lives in this one file.
 ///
-/// VERIFY BEFORE TRUSTING (CLAUDE.md §2): these paths and params are for FMP's "stable" API
+/// VERIFY BEFORE TRUSTING (DESIGN.md §2): these paths and params are for FMP's "stable" API
 /// as of the time this was written. They were not checked against the live docs from the build machine.
 /// Check each against https://site.financialmodelingprep.com/developer/docs/stable and correct them here only.
 struct FMPEndpoint: Sendable, Hashable {

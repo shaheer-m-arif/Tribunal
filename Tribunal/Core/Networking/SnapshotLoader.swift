@@ -1,7 +1,7 @@
 import Foundation
 
 enum SnapshotError: Error, LocalizedError, Equatable {
-    /// Required blocks that failed, as "Block: reason". The run stops and says which (CLAUDE.md §2).
+    /// Required blocks that failed, as "Block: reason". The run stops and says which (DESIGN.md §2).
     case requiredBlocksFailed([String])
 
     var errorDescription: String? {

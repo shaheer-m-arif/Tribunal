@@ -1,7 +1,7 @@
 import Foundation
 
 /// Deterministic indicators. Pure functions, no I/O. Every array result is index-aligned with its input;
-/// positions without enough history are nil. The LLM never recomputes any of these (CLAUDE.md §0.4).
+/// positions without enough history are nil. The LLM never recomputes any of these (DESIGN.md §0.4).
 enum Indicators {
     static func sma(_ values: [Double], _ period: Int) -> [Double?] {
         guard period > 0, values.count >= period else { return Array(repeating: nil, count: values.count) }

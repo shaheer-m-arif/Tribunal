@@ -1,6 +1,6 @@
 import Foundation
 
-/// Persona prompts live in `Resources/Prompts/*.md` so they can be tuned without code changes (CLAUDE.md §3).
+/// Persona prompts live in `Resources/Prompts/*.md` so they can be tuned without code changes (DESIGN.md §3).
 struct PromptLibrary: Sendable {
     enum PromptError: Error, LocalizedError {
         case missing(String)

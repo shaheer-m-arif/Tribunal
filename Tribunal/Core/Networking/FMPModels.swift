@@ -1,6 +1,6 @@
 import Foundation
 
-/// A value plus the moment it arrived. Every displayed number carries its age (CLAUDE.md §2).
+/// A value plus the moment it arrived. Every displayed number carries its age (DESIGN.md §2).
 struct Stamped<Value: Sendable>: Sendable {
     let value: Value
     let fetchedAt: Date

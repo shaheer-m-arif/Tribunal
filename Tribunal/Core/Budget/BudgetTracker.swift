@@ -26,7 +26,7 @@ struct CostRecord: Sendable, Equatable {
     let costUSD: Double
 }
 
-/// Per-run budget accountant (CLAUDE.md §6). Reads the `usage` of every response, prices it from the local table,
+/// Per-run budget accountant (DESIGN.md §6). Reads the `usage` of every response, prices it from the local table,
 /// and refuses calls that could push the run past its hard cap or the day past its daily cap.
 actor BudgetTracker {
     private let settings: BudgetSettings

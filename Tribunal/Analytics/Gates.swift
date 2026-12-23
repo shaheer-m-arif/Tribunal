@@ -27,7 +27,7 @@ enum Verdict: String, Codable, CaseIterable, Sendable {
 
     static func lower(_ a: Verdict, _ b: Verdict) -> Verdict { a.rank <= b.rank ? a : b }
 
-    /// Score bands (CLAUDE.md §4): 75+ GO, 50-74 WAIT, below 50 NO-GO.
+    /// Score bands (DESIGN.md §4): 75+ GO, 50-74 WAIT, below 50 NO-GO.
     static func band(forScore score: Int) -> Verdict {
         if score >= 75 { return .go }
         if score >= 50 { return .wait }
@@ -80,7 +80,7 @@ struct GateResult: Codable, Sendable, Equatable, Identifiable {
     }
 }
 
-/// Position sizing math (CLAUDE.md §5.3.3). Deterministic.
+/// Position sizing math (DESIGN.md §5.3.3). Deterministic.
 struct Sizing: Codable, Sendable, Equatable {
     let accountValue: Double
     let riskDollars: Double

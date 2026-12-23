@@ -10,7 +10,7 @@ struct Level: Codable, Sendable, Equatable {
     let touches: Int
 }
 
-/// Support and resistance from swing pivots plus volume-cluster levels (CLAUDE.md §2). Returns the top 3 of each side.
+/// Support and resistance from swing pivots plus volume-cluster levels (DESIGN.md §2). Returns the top 3 of each side.
 enum Levels {
     static func compute(daily: [Bar], atr: Double?, lookback: Int = 250, pivotWindow: Int = 5) -> (support: [Level], resistance: [Level]) {
         let bars = Array(daily.suffix(lookback))

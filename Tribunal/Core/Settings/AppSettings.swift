@@ -17,7 +17,7 @@ struct Position: Codable, Sendable, Equatable, Identifiable {
     var cluster: String
 }
 
-/// Optional account context (CLAUDE.md §5.2). Inputs only; never pulled from a broker. Nil means "not provided".
+/// Optional account context (DESIGN.md §5.2). Inputs only; never pulled from a broker. Nil means "not provided".
 struct AccountContext: Codable, Sendable, Equatable {
     var accountValue: Double?
     var cash: Double?
@@ -39,7 +39,7 @@ struct AccountContext: Codable, Sendable, Equatable {
     }
 }
 
-/// Gate thresholds (CLAUDE.md §5.3 defaults) and per-gate overrides. A disabled gate is skipped and the skip is logged on the run.
+/// Gate thresholds (DESIGN.md §5.3 defaults) and per-gate overrides. A disabled gate is skipped and the skip is logged on the run.
 struct GateSettings: Codable, Sendable, Equatable {
     var dailyLossLimitPercent = 3.0
     var weeklyLossLimitPercent = 6.0
@@ -121,7 +121,7 @@ struct SettingsData: Codable, Sendable, Equatable {
     }
 }
 
-/// Non-secret settings, persisted as one JSON blob in UserDefaults. API keys never go here (CLAUDE.md §0.2).
+/// Non-secret settings, persisted as one JSON blob in UserDefaults. API keys never go here (DESIGN.md §0.2).
 @MainActor
 @Observable
 final class AppSettings {

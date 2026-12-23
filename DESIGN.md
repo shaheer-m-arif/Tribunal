@@ -1,4 +1,4 @@
-# CLAUDE.md — Tribunal (working name)
+# DESIGN.md — Tribunal (working name)
 
 Design spec. How to build and use the app is in `README.md`.
 
