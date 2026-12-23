@@ -1,0 +1,20 @@
+# Secrets / per-machine config: never commit
+Secrets*.xcconfig
+Config/Local.xcconfig
+*.p8
+*.p12
+*.mobileprovision
+.env*
+
+# Personal files
+Tribunal/Resources/employer_policy.json
+README-MAC-CLAUDE.md
+.claude/
+
+# Xcode
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+*.xcuserstate
+build/
+.DS_Store

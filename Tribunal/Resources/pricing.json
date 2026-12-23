@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-17",
+  "source": "platform.claude.com/docs/en/about-claude/pricing. Update this file by hand when prices change.",
+  "unit": "USD per million tokens",
+  "models": {
+    "claude-opus-5-5":   { "input": 4.0,  "output": 20.0, "cache_write_5m": 5.0,   "cache_read": 0.20 },
+    "claude-sonnet-5-5": { "input": 2.0,  "output": 10.0, "cache_write_5m": 2.5,   "cache_read": 0.10 },
+    "claude-haiku-5-5":  { "input": 0.10, "output": 0.50, "cache_write_5m": 0.125, "cache_read": 0.01 },
+    "claude-fable-5-2":  { "input": 8.0,  "output": 40.0, "cache_write_5m": 10.0,  "cache_read": 0.20 }
+  },
+  "web_search_per_1000": 10.0,
+  "notes": "Haiku 5.5 prices above are for prompts up to 100,000 tokens; this app's prompts are far smaller."
+}

@@ -1,0 +1,5 @@
+// Shared build settings. Per-machine values (signing team) live in Local.xcconfig, which is gitignored.
+// Copy Local.xcconfig.example -> Local.xcconfig and set your team ID.
+// Change in Local.xcconfig if the default bundle ID is taken.
+BUNDLE_ID_PREFIX = com.example
+#include? "Local.xcconfig"

@@ -1,0 +1,3 @@
+// Copy to Config/Local.xcconfig (gitignored). Team ID: Xcode > Settings > Accounts > your team.
+DEVELOPMENT_TEAM = ABCDE12345
+BUNDLE_ID_PREFIX = com.yourname

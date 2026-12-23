@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: transparent; overflow: hidden; }
+  #chart { position: absolute; inset: 0; }
+</style>
+<script src="lightweight-charts.js"></script>
+</head>
+<body>
+<div id="chart"></div>
+<script>
+  var LW = window.LightweightCharts;
+  var chart = null, candles = null, volume = null, lines = {}, priceLines = [], markers = null;
+
+  function ensureChart(p) {
+    if (chart) { chart.remove(); chart = null; }
+    chart = LW.createChart(document.getElementById('chart'), {
+      autoSize: true,
+      layout: { background: { type: 'solid', color: p.sheet }, textColor: p.inkSoft, fontFamily: '-apple-system, Helvetica', fontSize: 11 },
+      grid: { vertLines: { color: p.rule }, horzLines: { color: p.rule } },
+      rightPriceScale: { borderColor: p.rule },
+      timeScale: { borderColor: p.rule, timeVisible: p.intraday, secondsVisible: false },
+      crosshair: { mode: 1 },
+      handleScroll: { vertTouchDrag: false, mouseWheel: false },
+      handleScale: { mouseWheel: false }
+    });
+    candles = chart.addSeries(LW.CandlestickSeries, {
+      upColor: p.gain, downColor: p.loss, borderUpColor: p.gain, borderDownColor: p.loss, wickUpColor: p.gain, wickDownColor: p.loss
+    });
+    volume = chart.addSeries(LW.HistogramSeries, { priceFormat: { type: 'volume' }, priceScaleId: 'vol' });
+    chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
+    lines = {}; priceLines = []; markers = null;
+  }
+
+  window.render = function (p) {
+    ensureChart(p);
+    candles.setData(p.candles);
+    volume.setData(p.volume);
+    (p.lines || []).forEach(function (l) {
+      var s = chart.addSeries(LW.LineSeries, { color: l.color, lineWidth: l.width || 1, lineStyle: l.dashed ? 2 : 0, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, title: l.title });
+      s.setData(l.data);
+    });
+    (p.levels || []).forEach(function (l) {
+      candles.createPriceLine({ price: l.price, color: l.color, lineWidth: l.width || 1, lineStyle: l.dashed ? 2 : 0, axisLabelVisible: true, title: l.title });
+    });
+    if (p.markers && p.markers.length) {
+      markers = LW.createSeriesMarkers(candles, p.markers.map(function (m) {
+        return { time: m.time, position: 'aboveBar', color: p.seal, shape: 'arrowDown', text: m.text };
+      }));
+    }
+    chart.timeScale().fitContent();
+  };
+</script>
+</body>
+</html>
